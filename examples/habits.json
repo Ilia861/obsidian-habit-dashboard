@@ -37,7 +37,10 @@
         "date": "2026-11-08",
         "value": true
       }
-    ]
+    ],
+    "demo_properties": {
+      "category": "Health"
+    }
   },
   {
     "habit_id": "meditation",
@@ -85,7 +88,16 @@
         "date": "2026-11-10",
         "value": true
       }
-    ]
+    ],
+    "demo_properties": {
+      "category": "Health",
+      "schedule": "period",
+      "period_unit": "week",
+      "period_length": 1,
+      "target": 3,
+      "period_anchor": null,
+      "hide_progress_bar": false
+    }
   },
   {
     "habit_id": "walking",
@@ -137,7 +149,12 @@
         "date": "2026-11-10",
         "value": true
       }
-    ]
+    ],
+    "demo_properties": {
+      "category": "Leisure",
+      "schedule": "event",
+      "count_no_event": false
+    }
   },
   {
     "habit_id": "reading",
@@ -181,6 +198,9 @@
         "date": "2026-11-08",
         "value": 20.0
       }
-    ]
+    ],
+    "demo_properties": {
+      "category": "Leisure"
+    }
   }
 ]

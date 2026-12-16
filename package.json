@@ -1,6 +1,6 @@
 {
   "name": "obsidian-habit-dashboard",
-  "version": "1.4.1",
+  "version": "1.6.10",
   "private": true,
   "description": "Offline Obsidian habit dashboard with shared Russian and English UI",
   "engines": {

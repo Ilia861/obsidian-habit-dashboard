@@ -1,10 +1,14 @@
 function inspectHabitJournal(text,h,date,today,parseYaml,type,allowTargetDuplicate=false){
  const fail=(message,code='INVALID_JOURNAL')=>{const error=new Error(message+' '+t('manualFix'));error.code=code;throw error;};
  if(!dateKey(date)||date>today||date<h.start)fail(t('dateUnavailable'));
- const front=text.match(/^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/);
+ const front=noteFrontmatter(text);
  if(!front)fail(t('frontmatterMissing'));
  let meta;try{meta=parseYaml(front[1]);}catch{fail(t('yamlInvalid'));}
- if(!meta||meta.habit_type!==type||meta.habit_id!==h.p.habit_id||dateKey(meta.start_date instanceof Date?meta.start_date.toISOString().slice(0,10):meta.start_date)!==h.start)fail(t('habitConfigChanged'));
+ if(!meta||meta.habit_type!==type||meta.habit_id!==h.p.habit_id)fail(t('habitConfigChanged'));
+ const fileStart=propertyDateKey(meta.start_date);
+ if(!fileStart)fail(t('startInvalid'));
+ if(fileStart!==h.start)fail(t('startDateChanged',{shown:h.start,source:fileStart}));
+ if(h.schedule&&!sameSchedule(h.schedule,habitSchedule(meta,h.start)))fail(t('habitConfigChanged'));
  if(type==='number'&&meta.unit!==h.p.unit)fail(t('unitChanged'));
  const newline=text.includes('\r\n')?'\r\n':'\n';
  // Mask HTML comments without changing character offsets; ignore fenced examples.

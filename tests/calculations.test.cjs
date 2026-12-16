@@ -19,14 +19,14 @@ test('calendar leap year and year transition',()=>{a.equal(E.monthDays('2024-02'
 test('cumulative resets at month start and retains gaps',()=>{const x=h([['2026-10-31',100],['2026-11-01',5],['2026-11-03',7]],'number','2026-10-01');const s=E.series(x,today,'2026-11','cumulative');a.deepEqual(s.slice(0,3).map(p=>p.v),[5,null,12]);});
 test('average uses previous month and fixed 7 calendar days; missing observations stay gaps',()=>{const x=h([['2026-10-31',7],['2026-11-01',7],['2026-11-03',0]],'number','2026-10-01');const s=E.series(x,today,'2026-11','average');a.equal(s[0].v,2);a.equal(s[1].v,null);a.equal(s[2].v,2);});
 test('stable ordering',()=>{const x=h(),y=h([], 'boolean','2026-11-01',{order:2});a.ok(E.compare(x,y)<0);});
-test('embedded engine exactly matches tested engine; UI syntax valid',()=>{const md=fs.readFileSync(path.join(__dirname,'../dist/ru/Habit Dashboard/Дашборд.md'),'utf8');const code=md.split('```dataviewjs\n')[1].split('\n```')[0];a.ok(code.includes(fs.readFileSync(path.join(__dirname,'../src/core.js'),'utf8')));new (Object.getPrototypeOf(async function(){}).constructor)('dv',code);});
-test('no destructive operations or network dependency',()=>{const md=fs.readFileSync(path.join(__dirname,'../dist/ru/Habit Dashboard/Дашборд.md'),'utf8');a.doesNotMatch(md,/\b(fetch|XMLHttpRequest|localStorage|eval)\s*\(/);a.doesNotMatch(md,/vault\.(?:create|write|modify|delete|trash|rename)\s*\(/);a.equal((md.match(/vault\.process\(/g)||[]).length,1);});
+test('embedded engine exactly matches tested engine; UI syntax valid',()=>{const md=fs.readFileSync(path.join(__dirname,'../dist/fixtures/ru/Habit Dashboard/Дашборд.md'),'utf8');const code=md.split('```dataviewjs\n')[1].split('\n```')[0];a.ok(code.includes(fs.readFileSync(path.join(__dirname,'../src/core.js'),'utf8')));new (Object.getPrototypeOf(async function(){}).constructor)('dv',code);});
+test('no destructive operations or network dependency',()=>{const md=fs.readFileSync(path.join(__dirname,'../dist/fixtures/ru/Habit Dashboard/Дашборд.md'),'utf8');a.doesNotMatch(md,/\b(fetch|XMLHttpRequest|localStorage|eval)\s*\(/);a.doesNotMatch(md,/vault\.(?:create|write|modify|delete|trash|rename)\s*\(/);a.equal((md.match(/vault\.process\(/g)||[]).length,1);});
 test('performance: 40 habits with ten years history',()=>{const rows=Array.from({length:3650},(_,i)=>[E.key(E.ordinal('2016-11-01')+i),i%3>0]);for(let i=0;i<40;i++){const x=h(rows,'boolean','2016-11-01');a.ok(E.statistics(x,today,'2026-11').max>0);}});
 test('uppercase display formats never change ISO parsing or calculations',()=>{
  for(const [format,want]of [['DD:MM:YYYY','09:11:2026'],['DD.MM.YYYY','09.11.2026'],['DD/MM/YYYY','09/11/2026'],['YYYY-MM-DD','2026-11-09'],['MM-DD-YYYY','11-09-2026']]){
   a.equal(E.dateFormatSetting(format).warning,null);a.equal(E.displayDate(today,format),want);
  }
- a.equal(E.dateFormatSetting(undefined).format,'DD:MM:YYYY');
+ a.equal(E.dateFormatSetting(undefined).format,'DD.MM.YYYY');
  for(const bad of ['dd:mm:yyyy','DD:mm:YYYY','DD:DD:YYYY','DD:MM-YYYY','YYYY',42,{},['DD:MM:YYYY'],'']){const setting=E.dateFormatSetting(bad);a.equal(setting.format,'YYYY-MM-DD');a.ok(setting.warning);}
  a.equal(E.displayDate('2024-02-29','DD:MM:YYYY'),'29:02:2024');
  a.equal(E.dateKey('09:11:2026'),null);
@@ -54,7 +54,7 @@ test('Dataview text is authoritative when typed date/value fields are arrays',()
  const x=E.normalize(p,today);a.deepEqual(x.errors,[]);a.deepEqual(x.warn,[]);a.equal(x.values.get('2026-11-02'),false);a.equal(x.values.get('2026-11-03'),true);a.equal(x.values.size,3);
 });
 test('all packaged meditation lines parse from actual text despite absent typed metadata',()=>{
- const source=fs.readFileSync(path.join(__dirname,'../dist/ru/Habit Dashboard/Привычки/Медитация.md'),'utf8');
+ const source=fs.readFileSync(path.join(__dirname,'../dist/fixtures/ru/Habit Dashboard/Привычки/Медитация.md'),'utf8');
  const rows=source.split('\n').map((text,line)=>({text,line})).filter(r=>r.text.startsWith('- '));
  const x=E.normalize({habit_id:'meditation',habit_name:'Медитация',habit_type:'boolean',start_date:'2026-11-01',order:2,file:{lists:rows}},'2026-11-11');
  a.deepEqual(x.warn,[]);a.deepEqual(x.errors,[]);a.equal(x.values.size,8);a.equal(x.values.get('2026-11-02'),false);

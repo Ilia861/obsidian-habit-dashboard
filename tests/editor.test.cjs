@@ -26,7 +26,7 @@ test('rejects changed identity/type/start, missing or invalid YAML',()=>{for(con
 test('rejects future, prestart, invalid dates and nonboolean values',()=>{for(const d of ['2026-11-12','2026-10-31','09:11:2026'])a.throws(()=>change(base,true,base,d));a.throws(()=>change(base,'true'));});
 test('supports numbered list, flexible spaces and false values',()=>{const src=head+'\n## Журнал\n\n1. [date :: 2026-11-09] [value :: false] текст\n';a.equal(change(src,true),src.replace('false','true'));});
 test('idempotent save never adds another observation',()=>{a.equal(change(base,true),base);const once=change(head,true),twice=change(once,true);a.equal(once,twice);a.equal(scan(twice,h,date,today,yaml).rows.length,1);});
-test('tested editor is exactly embedded editor',()=>{const md=fs.readFileSync(path.join(__dirname,'../dist/ru/Habit Dashboard/Дашборд.md'),'utf8');const source=md.slice(md.indexOf('// EDIT-BEGIN'),md.indexOf('// EDIT-END')+11);const tested=fs.readFileSync(path.join(__dirname,'../src/editor.js'),'utf8');a.equal(source,'// EDIT-BEGIN\n'+tested+'// EDIT-END');});
+test('tested editor is exactly embedded editor',()=>{const md=fs.readFileSync(path.join(__dirname,'../dist/fixtures/ru/Habit Dashboard/Дашборд.md'),'utf8');const source=md.slice(md.indexOf('// EDIT-BEGIN'),md.indexOf('// EDIT-END')+11);const tested=fs.readFileSync(path.join(__dirname,'../src/editor.js'),'utf8');a.equal(source,'// EDIT-BEGIN\n'+tested+'// EDIT-END');});
 test('new calendar records are contiguous without inserted blank lines',()=>{
  const first='- [date:: 2026-11-07] [value:: true]\n';let text=head+'\n## Журнал\n\n'+first;
  for(const [d,value]of [['2026-11-08',false],['2026-11-09',true],['2026-11-10',false]])text=change(text,value,text,d);

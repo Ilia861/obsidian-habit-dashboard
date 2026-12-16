@@ -1,4 +1,6 @@
-Habit Dashboard {{version}} ships as one English-default package with Russian built in.
+Habit Dashboard {{version}} updates both Help notes. Each includes five ready-to-copy templates with categories, including an event calendar and two period goals. The guides clarify history cutoffs, open period edges, the configured habits folder and how to check for a failed save.
+
+All four examples have records for the build month and the two previous months. If a boolean goal exceeds the number of days in the period, diagnostics show the goal, period length and permitted maximum.
 
 Download `habit-dashboard-v{{version}}.zip`. Set `language: ru` in dashboard properties for Russian, or `language: en` for English. Keep `habits_folder` and `date_format` unchanged.
 

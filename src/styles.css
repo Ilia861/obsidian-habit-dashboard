@@ -28,3 +28,58 @@
 .hd-editor-field{display:flex;flex-direction:column;gap:6px;margin:14px 0}
 .hd-editor-field input{box-sizing:border-box;width:100%;min-width:0}
 .habit-dashboard .hd-add-number{margin-bottom:6px}
+
+.habit-dashboard .hd-category-filter{display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.habit-dashboard .hd-category-filter select{min-width:0}
+.habit-dashboard .hd-category{margin-block:18px}
+.habit-dashboard .hd-category h2{overflow-wrap:anywhere}
+.habit-dashboard .hd-category .hd-numbers:not(:first-of-type){margin-top:12px}
+
+.habit-dashboard .hd-event-calendar .hd-done::after{content:' ●'}
+.habit-dashboard .hd-event-calendar .hd-miss::after{content:' −'}
+.habit-dashboard :is(.hd-event-calendar,.hd-period-calendar) .hd-pending:not(.hd-today){border-color:transparent}
+.habit-dashboard .hd-period-calendar{gap:0}
+.habit-dashboard .hd-period-calendar .hd-weekday{padding-bottom:4px}
+/* One outline per period. Insets separate neighboring periods without opening seams inside a block. */
+.habit-dashboard .hd-period-cell{min-width:0;padding:2px 3px;position:relative;isolation:isolate}
+.habit-dashboard .hd-period-mark{--hd-period-border:var(--text-muted);--hd-period-fill:transparent}
+.habit-dashboard .hd-period-mark::before{
+ content:'';position:absolute;z-index:-1;pointer-events:none;
+ inset:var(--hd-top,0) var(--hd-right,0) var(--hd-bottom,0) var(--hd-left,0);
+ background:var(--hd-period-fill);
+ border-style:solid;border-color:var(--hd-period-border);
+ border-width:var(--hd-top,0) var(--hd-right,0) var(--hd-bottom,0) var(--hd-left,0);
+}
+.habit-dashboard .hd-period-current{
+ --hd-period-border:var(--interactive-accent);
+ --hd-period-fill:color-mix(in srgb,var(--interactive-accent) 14%,var(--background-secondary));
+}
+.habit-dashboard .hd-period-missed{
+ --hd-period-fill:#000;
+ --text-normal:#eee;
+ --text-muted:#aaa;
+ --background-primary:#000;
+}
+.habit-dashboard .hd-period-left{--hd-left:1px}
+.habit-dashboard .hd-period-right{--hd-right:1px}
+.habit-dashboard .hd-period-top{--hd-top:1px}
+.habit-dashboard .hd-period-bottom{--hd-bottom:1px}
+.habit-dashboard .hd-period-top.hd-period-left:not(.hd-period-from-row)::before{border-top-left-radius:5px}
+.habit-dashboard .hd-period-top.hd-period-right:not(.hd-period-to-row)::before{border-top-right-radius:5px}
+.habit-dashboard .hd-period-bottom.hd-period-left:not(.hd-period-from-row)::before{border-bottom-left-radius:5px}
+.habit-dashboard .hd-period-bottom.hd-period-right:not(.hd-period-to-row)::before{border-bottom-right-radius:5px}
+.habit-dashboard .hd-period-from-row{--hd-left:0}
+.habit-dashboard .hd-period-to-row{--hd-right:0}
+.habit-dashboard .hd-period-progress{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;font-size:.85em;overflow-wrap:anywhere;margin-top:8px}
+.habit-dashboard .hd-period-progress p{width:100%;margin:0}
+.habit-dashboard .hd-period-summary{display:flex;flex-wrap:wrap;gap:2px 8px;font-weight:normal}
+.habit-dashboard .hd-period-summary span{min-width:0;max-width:100%}
+.habit-dashboard .hd-period-progress progress{width:100%;height:8px;accent-color:var(--interactive-accent)}
+
+.habit-dashboard .hd-week-summary-calendar{grid-template-columns:repeat(7,minmax(0,1fr)) minmax(28px,2.2em)}
+.habit-dashboard .hd-week-result{display:grid;align-items:center;min-width:0;padding-inline-start:2px;color:var(--text-muted);font-size:.72em}
+.habit-dashboard .hd-period-cell button.hd-today{outline-offset:0}
+
+.habit-dashboard .hd-period-progress progress{appearance:none;border:0;border-radius:8px;overflow:hidden;background:var(--background-modifier-border)}
+.habit-dashboard .hd-period-progress progress::-webkit-progress-bar{background:var(--background-modifier-border)}
+.habit-dashboard .hd-period-progress progress::-webkit-progress-value{background:var(--interactive-accent);border-radius:8px}
